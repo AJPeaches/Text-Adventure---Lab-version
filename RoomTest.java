@@ -57,7 +57,7 @@ public class RoomTest implements Serializable{
     }
 
     public NPC getNPC(String name){
-        GameTest.print("Getting " + name);
+        //GameTest.print("Getting " + name);
         return NPCList.get(name);
     }
 

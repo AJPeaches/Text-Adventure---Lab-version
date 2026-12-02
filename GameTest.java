@@ -1,6 +1,7 @@
 package Labs;
 
 import java.util.Scanner;
+
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.io.*;
@@ -132,6 +133,10 @@ public class GameTest{
 
         public static void addToInventory(ItemTest i){
             inventory.add(i);
+        }
+
+        public static void removeFromInventory(ItemTest i){
+            inventory.remove(i);
         }
 
         public static RoomTest getLocation(){
@@ -294,6 +299,24 @@ public class GameTest{
                         else if(location.getNPC(fullCommand[1]) != null){
                             location.getNPC(fullCommand[1]).talk();
                         }
+                        break;
+                    case "GIVE":
+                        if (fullCommand.length < 2){
+                            GameTest.print("Give what to who?");
+                        }
+                        if (location.getNPC(fullCommand[1]) != null){//NPC name check, checks if in room
+                            if(findInventoryItem(fullCommand[2])!=null){
+
+                                location.getNPC(fullCommand[1]).give(findInventoryItem(fullCommand[2]));
+                            }
+                            else{
+                                GameTest.print("You don't have "+fullCommand[2]+"!");
+                            }
+                        }
+                        else{
+                            GameTest.print(fullCommand[1]+" isn't here!");
+                        }
+
                         break;
                     case "SAVE":
                         saveGame();

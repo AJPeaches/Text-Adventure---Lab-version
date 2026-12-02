@@ -26,6 +26,7 @@ public class WorldTest {
         Bedroom.addExit(Attic, 4);//4 = up
         Bedroom.addExit(LivingRoom, 3);
         Bedroom.addItem("OFFICEKEY", new OfficeKey());
+        Bedroom.addItem("MONEY", new ItemTest("MONEY", false));
         //Garage
         Garage.addExit(Kitchen, 0);
         Garage.setIsLocked(true);
